@@ -1,0 +1,45 @@
+[project]
+name = "raffler"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "john-otienoh", email = "johnteclaire@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.45.10",
+    "celery[redis]>=5.7.0",
+    "channels-redis>=4.3.0",
+    "channels[daphne]>=4.3.2",
+    "django>=6.1,<6.2",
+    "django-cors-headers>=4.9.0",
+    "django-environ>=0.14.0",
+    "django-filter>=26.2",
+    "django-storages>=1.14.6",
+    "djangorestframework>=3.18.3",
+    "drf-spectacular>=0.30.0",
+    "pillow>=13.0.0",
+    "psycopg[binary]>=3.3.11",
+    "whitenoise>=6.12.0",
+]
+
+[project.scripts]
+raffler = "raffler:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "factory-boy>=3.3.3",
+    "freezegun>=1.5.5",
+    "pip-audit>=2.10.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.8",
+]

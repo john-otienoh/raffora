@@ -1,0 +1,119 @@
+# Dependencies
+/node_modules/
+
+# Next.js output and generated types
+/.next/
+/out/
+/build/
+/next-env.d.ts
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Local environment files
+.env*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+*.swp
+
+# Vercel deployment output
+.vercel/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# Test outputs
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Build artifacts
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Database dumps
+*.dump
+*.sql
+*.backup
+
+# Temporary uploads
+/tmp/
+temp_uploads/
+
+# Docker
+*.env.docker
+
+# Node (if using monorepo with frontend)
+node_modules/
+.npm
