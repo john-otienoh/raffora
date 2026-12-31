@@ -29,12 +29,6 @@ PASSWORD_HASHERS = [
 # Email
 EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
 
-MAILERS = {
-    'default': {
-        'BACKEND': EMAIL_BACKEND,
-    },
-}
-
 
 # Celery
 CELERY_TASK_ALWAYS_EAGER = True

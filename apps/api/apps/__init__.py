@@ -1,0 +1,1 @@
+"""Raffora Django applications."""
