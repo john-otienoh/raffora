@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ organisation.name }} dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div><h1>{{ organisation.name }}</h1><p class="text-muted">{{ membership.get_role_display }} dashboard</p></div>
+  <div><a class="btn btn-outline-secondary" href="{% url 'organizations:team' organisation.slug %}">Team</a></div>
+</div>
+<div class="row g-3">
+  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Profile</h2><p>{{ request.user.display_name }}</p><p>{{ request.user.email }}</p></div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Team</h2><p>Invite staff and manage memberships.</p><a href="{% url 'organizations:team' organisation.slug %}">Open team</a></div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Activity</h2><p>Company activity is available to platform administrators only.</p></div></div></div>
+</div>
+{% endblock %}

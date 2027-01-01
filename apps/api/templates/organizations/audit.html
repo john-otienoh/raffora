@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Audit log{% endblock %}{% block content %}
+<h1 class="mb-4">{{ organisation.name }} audit log</h1>
+<div class="table-responsive"><table class="table table-striped"><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Changes</th></tr></thead>
+<tbody>{% for entry in entries %}<tr><td>{{ entry.created_at }}</td><td>{{ entry.actor_email }}</td><td>{{ entry.action }}</td><td>{{ entry.target }}</td><td><code>{{ entry.changes }}</code></td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

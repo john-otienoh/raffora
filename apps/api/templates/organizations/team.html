@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Team{% endblock %}{% block content %}
+<h1 class="mb-4">{{ organisation.name }} team</h1>
+<div class="card mb-4"><div class="card-body"><h2 class="h5">Invite staff</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Send invitation</button></form></div></div>
+<div class="table-responsive"><table class="table"><thead><tr><th>User</th><th>Role</th><th>Active</th></tr></thead><tbody>
+{% for item in memberships %}<tr><td>{{ item.user.email }}</td><td>
+<form method="post" action="{% url 'organizations:change_member_role' organisation.slug item.pk %}" class="d-flex gap-2">
+{% csrf_token %}<select name="role" class="form-select form-select-sm">
+{% for value,label in item.Role.choices %}{% if value != "owner" %}<option value="{{ value }}" {% if item.role == value %}selected{% endif %}>{{ label }}</option>{% endif %}{% endfor %}
+</select><button class="btn btn-sm btn-outline-primary" {% if item.role == "owner" %}disabled{% endif %}>Save</button></form>
+</td><td>
+{% if item.role == "owner" %}Owner{% elif item.is_active %}<form method="post" action="{% url 'organizations:deactivate_member' organisation.slug item.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Deactivate</button></form>{% else %}No{% endif %}
+</td></tr>{% endfor %}
+</tbody></table></div>
+<h2 class="h5 mt-4">Pending invitations</h2><ul>{% for invitation in invitations %}<li>{{ invitation.email }} — {{ invitation.get_role_display }} —
+{% if invitation.accepted_at %}accepted{% elif invitation.revoked_at %}revoked{% elif invitation.is_usable %}pending{% else %}expired{% endif %}
+{% if not invitation.accepted_at %}<form method="post" action="{% url 'organizations:resend_invitation' organisation.slug invitation.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-primary">Resend</button></form>
+<form method="post" action="{% url 'organizations:revoke_invitation' organisation.slug invitation.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Revoke</button></form>{% endif %}
+</li>{% endfor %}</ul>
+{% endblock %}

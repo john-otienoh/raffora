@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Accept invitation{% endblock %}{% block content %}
+<div class="col-md-6 mx-auto card p-4"><h1 class="h3">Join {{ invitation.organisation.name }}</h1>
+<p>Set a password to accept this invitation for {{ invitation.email }}.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Accept invitation</button></form>
+</div>{% endblock %}

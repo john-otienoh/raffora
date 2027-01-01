@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Platform console{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><h1>Platform console</h1></div>
+<div class="card mb-4"><div class="card-body">
+  <h2 class="h5">Create company</h2>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Create</button></form>
+</div></div>
+<div class="table-responsive"><table class="table table-striped">
+<thead><tr><th>Name</th><th>Address</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>{% for organisation in organisations %}
+<tr><td>{{ organisation.name }}</td><td>/c/{{ organisation.slug }}/</td><td>{{ organisation.get_status_display }}</td>
+<td>
+{% if organisation.status == "pending" %}
+<form class="d-inline" method="post" action="{% url 'organizations:organisation_status' organisation.pk 'verified' %}">{% csrf_token %}<button class="btn btn-success btn-sm">Verify</button></form>
+<form class="d-inline" method="post" action="{% url 'organizations:organisation_status' organisation.pk 'rejected' %}">{% csrf_token %}<input name="reason" placeholder="Reason" class="form-control form-control-sm d-inline w-auto"><button class="btn btn-danger btn-sm">Reject</button></form>
+{% elif organisation.status == "verified" %}
+<span class="badge text-bg-success">Verified</span>
+{% elif organisation.status == "active" %}
+<form class="d-inline" method="post" action="{% url 'organizations:organisation_status' organisation.pk 'suspended' %}">{% csrf_token %}<input name="reason" placeholder="Reason" class="form-control form-control-sm d-inline w-auto"><button class="btn btn-warning btn-sm">Suspend</button></form>
+{% elif organisation.status == "suspended" %}
+<form method="post" action="{% url 'organizations:organisation_status' organisation.pk 'active' %}">{% csrf_token %}<button class="btn btn-success btn-sm">Reactivate</button></form>
+{% endif %}
+{% if organisation.memberships.count < 2 %}
+<form method="post" action="{% url 'organizations:owner_invitation' organisation.pk %}" class="mt-2">{% csrf_token %}<input name="email" type="email" placeholder="Additional owner email"><button class="btn btn-primary btn-sm">Invite owner</button></form>
+{% else %}
+<span class="badge text-bg-secondary">Two-owner limit reached</span>
+{% endif %}
+</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

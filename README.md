@@ -27,3 +27,31 @@ Raffora is a multi-tenant event technology platform for managing events, registr
 ```bash
 git clone <repository-url>
 cd raffora
+uv sync
+```
+
+### 2. Run the API
+
+The API includes account authentication, company lifecycle management,
+invitations, memberships, audit logging, and Bootstrap display pages.
+
+```bash
+uv run python apps/api/manage.py migrate --settings=config.settings.development
+uv run python apps/api/manage.py createsuperuser --settings=config.settings.development
+uv run python apps/api/manage.py runserver --settings=config.settings.development
+```
+
+Development uses SQLite and console email. Open:
+
+- Platform console: `http://127.0.0.1:8000/platform/`
+- Sign in: `http://127.0.0.1:8000/accounts/login/`
+- Health: `http://127.0.0.1:8000/api/v1/health/`
+
+Run the API tests:
+
+```bash
+uv run python apps/api/manage.py test --settings=config.settings.test
+```
+
+See [apps/api/README.md](apps/api/README.md) for the full company/auth setup,
+routes, and test instructions.
